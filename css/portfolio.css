@@ -64,6 +64,7 @@
     flex-direction: column;
     gap: var(--size-2px);
     padding-inline: var(--size-10px);
+    font-size: min(var(--text-body), max(var(--size-14px), 3.5vw));
   }
   .portfolio-tab-icon {
     width: var(--size-14px);

@@ -75,8 +75,8 @@ Features: Reads the map from a file | Finds the best paths | Moves all ants in t
 - StartUp Bahrain | Volunteer, Registration and Hospitality | Sep 2026 | Registered attendees and hosted guests.
 - StartUp Bahrain | Volunteer, Registration | May 2026 | Registered and welcomed attendees.
 
-# Skills
-HTML, CSS, JavaScript, Go, Python, Java, Docker, MySQL, Git, Supabase, Netlify
+# Tech Stack
+HTML, CSS, JavaScript, Go, Python, Java, Docker, MySQL, Git, GitHub, Supabase, Netlify
 
 # Contact
 Email: ghareebaljurdabi@gmail.com
@@ -93,12 +93,12 @@ LinkedIn: https://www.linkedin.com/in/ghareeb-aljurdabi-18585b353/
 ## Page titles
 - index.html: Ghareeb Aljurdabi | Software Developer
 - projects/reboot01.html: Ghareeb Aljurdabi | Software Developer
-- 404.html: Ghareeb Aljurdabi | Software Developer
+- error.html: Ghareeb Aljurdabi | Software Developer
 
 ## Meta descriptions
 - index.html: Ghareeb Aljurdabi | Software Developer. Computer Science student at the University of Bahrain and a software development trainee at Reboot01.
 - projects/reboot01.html: Ghareeb Aljurdabi | Software Developer. Computer Science student at the University of Bahrain and a software development trainee at Reboot01.
-- 404.html: Ghareeb Aljurdabi | Software Developer. Page not found.
+- error.html: Ghareeb Aljurdabi | Software Developer. Page not found.
 
 ## Navigation, buttons and links
 - Skip to content
@@ -109,7 +109,7 @@ LinkedIn: https://www.linkedin.com/in/ghareeb-aljurdabi-18585b353/
 - Projects
 - Journey
 - Volunteering
-- Skills
+- Tech Stack
 - Contact
 - Download CV
 - Let's talk
@@ -133,6 +133,10 @@ LinkedIn: https://www.linkedin.com/in/ghareeb-aljurdabi-18585b353/
 - Got an opportunity? Let's talk.
 - Reboot01 Projects.
 - Page not found.
+- Payment required.
+- Request failed.
+- Site temporarily unavailable.
+- Connection unavailable.
 
 ## Small labels
 - now
@@ -142,11 +146,12 @@ LinkedIn: https://www.linkedin.com/in/ghareeb-aljurdabi-18585b353/
 - // contact
 - // reboot01
 - // 404
+- // offline
 - in progress
 - coming soon
 - </> Go
 - Python
-- Java · SQL
+- Java · MySQL
 
 ## Footer
 - © 2026 Ghareeb Aljurdabi

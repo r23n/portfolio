@@ -6,6 +6,7 @@
 }
 
 .footer-content > a,
+.not-found-home,
 .portfolio-page :is(.home-explore, .collection-button) {
   position: relative;
   border-radius: var(--size-999px);
@@ -13,10 +14,11 @@
 
 .navbar-links.glass-nav,
 .footer-content > a,
+.not-found-home,
 .portfolio-tabs,
 .journey-item:not(.journey-upcoming) .journey-badge,
 .portfolio-page :is(.home-explore, .collection-button),
-.portfolio-page .navbar :is(.navbar-logo, .navbar-download, .navbar-menu, .navbar-talk) {
+:is(.portfolio-page, .not-found-page) .navbar :is(.navbar-logo, .navbar-download, .navbar-menu, .navbar-talk) {
   border-color: transparent;
   background: var(--glass-nav-glass);
   -webkit-backdrop-filter: blur(var(--size-24px)) saturate(180%);
@@ -26,17 +28,19 @@
     inset 0 var(--size-1px) 0 var(--glass-nav-reflection);
 }
 
-.portfolio-page .navbar .navbar-talk,
+:is(.portfolio-page, .not-found-page) .navbar .navbar-talk,
 .journey-item:not(.journey-upcoming) .journey-badge,
 .footer-content > a,
+.not-found-home,
 .portfolio-page :is(.home-explore, .collection-button) {
   background: color-mix(in srgb, var(--accent) 24%, var(--glass-nav-glass));
   color: var(--text);
 }
 
-.portfolio-page .navbar .navbar-talk:hover,
+:is(.portfolio-page, .not-found-page) .navbar .navbar-talk:hover,
 .portfolio-page .home-explore:hover,
 .footer-content > a:hover,
+.not-found-home:hover,
 .portfolio-page .projects-collection:is(:hover, :focus-visible) .collection-button {
   background: color-mix(in srgb, var(--accent) 34%, var(--glass-nav-glass));
 }

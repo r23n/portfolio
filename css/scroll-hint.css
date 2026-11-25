@@ -7,12 +7,17 @@
   justify-content: center;
   width: var(--size-28px);
   height: var(--size-20px);
-  color: var(--muted);
+  color: var(--text);
   transform: translateX(-50%);
   transition: opacity var(--time-0-25s);
 }
 .scroll-hint svg {
-  animation: scroll-hint-bounce var(--time-2s) ease-in-out infinite;
+  width: calc((var(--size-20px) + var(--size-24px)) / 2);
+  height: calc((var(--size-20px) + var(--size-24px)) / 2);
+  filter: drop-shadow(0 0 var(--size-3px) color-mix(in srgb, var(--accent-hover) 35%, transparent));
+  animation:
+    scroll-hint-bounce var(--time-2s) ease-in-out infinite,
+    scroll-hint-glow var(--time-4s) ease-in-out infinite;
 }
 .scroll-hint.is-hidden {
   opacity: 0;
@@ -24,6 +29,13 @@
   }
 }
 
+@keyframes scroll-hint-glow {
+  50% {
+    filter: drop-shadow(0 0 var(--size-6px) color-mix(in srgb, var(--accent-hover) 88%, transparent));
+    scale: 1.06;
+  }
+}
+
 @media (min-width: 901px) {
   #home .scroll-hint {
     bottom: var(--home-hint-bottom);
@@ -31,7 +43,8 @@
   #home .scroll-hint svg {
     animation:
       scroll-hint-fade-in var(--time-0-6s) ease-out both,
-      scroll-hint-bounce var(--time-2s) ease-in-out infinite;
+      scroll-hint-bounce var(--time-2s) ease-in-out infinite,
+      scroll-hint-glow var(--time-4s) ease-in-out infinite;
   }
 }
 @keyframes scroll-hint-fade-in {

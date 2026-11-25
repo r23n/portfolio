@@ -21,3 +21,17 @@
   text-decoration: none;
   transition: background-color var(--time-0-25s);
 }
+
+.footer-content > a .icon-arrow-up {
+  animation: footer-arrow-rise var(--time-2s) ease-in-out infinite;
+}
+@keyframes footer-arrow-rise {
+  0%,
+  55%,
+  100% {
+    translate: 0 0;
+  }
+  25% {
+    translate: 0 var(--size-negative-4px);
+  }
+}

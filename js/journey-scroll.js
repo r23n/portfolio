@@ -1,7 +1,13 @@
 const journeyScroller = document.querySelector(".journey-scroll");
 const journeyWindow = document.querySelector(".journey-window");
 const journeySection = document.querySelector("#journey");
+const journeyTimeline = document.querySelector(".journey-timeline");
 const journeyItems = document.querySelectorAll(".journey-item");
+const journeyStartItem = Array.from(journeyItems).find(function (item) {
+  const badge = item.querySelector(".journey-badge");
+  return badge && badge.textContent.trim() === "in progress";
+});
+const journeyStartCard = journeyStartItem?.querySelector(".journey-card");
 const journeyPrevious = document.querySelector(".journey-previous");
 const journeyNext = document.querySelector(".journey-next");
 const journeyCurrent = document.querySelector(".journey-current");
@@ -10,22 +16,50 @@ const journeyMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let journeyTarget = 0;
 let journeyLast = journeyItems.length - 1;
 let journeyMoving = false;
+let journeyOpen = false;
 let journeyTimer;
 let journeyNudgeObserver;
 
 function sizeJourney() {
+  if (journeySection.hidden) {
+    journeyOpen = false;
+    return;
+  }
+
   const width = journeyItems[0].getBoundingClientRect().width;
-  if (!width) return;
-  const visible = Math.max(1, Math.floor(journeyScroller.clientWidth / width));
-  journeyLast = Math.max(0, journeyItems.length - visible);
-  const space = Math.max(0, journeyScroller.clientWidth - visible * width);
-  document
-    .querySelector(".journey-timeline")
-    .style.setProperty("--journey-end-space", space + "px");
+  if (!width || getComputedStyle(journeyScroller).scrollSnapType === "none") return;
+
+  const viewport = journeyScroller.clientWidth;
+  const visible = Math.max(1, Math.floor(viewport / width));
+  let start = 0;
+  if (journeyStartCard) {
+    const card = journeyStartCard.getBoundingClientRect();
+    const scroller = journeyScroller.getBoundingClientRect();
+    const offset = card.left - scroller.left + journeyScroller.scrollLeft;
+    start = Math.max(0, offset + (card.width - viewport) / 2);
+  }
+
+  const end = journeyItemLeft(journeyItems.length - 1) + width;
+  const space = Math.max(0, viewport - visible * width, start + viewport - end);
+  journeyTimeline.style.setProperty("--journey-end-space", space + "px");
+  journeyLast = Math.min(journeyItems.length - 1, Math.ceil((journeyMaxScroll() - 1) / width));
+
+  if (!journeyOpen) {
+    journeyOpen = true;
+    journeyScroller.scrollTo({ left: start, behavior: "instant" });
+  }
 }
 
 function journeyItemLeft(index) {
   return journeyItems[index].offsetLeft - journeyItems[0].offsetLeft;
+}
+
+function journeyMaxScroll() {
+  return Math.max(0, journeyScroller.scrollWidth - journeyScroller.clientWidth);
+}
+
+function journeyItemSnap(index) {
+  return Math.min(journeyItemLeft(index), journeyMaxScroll());
 }
 
 function nearestJourneyItem() {
@@ -33,7 +67,7 @@ function nearestJourneyItem() {
   let distance = Infinity;
   for (let index = 0; index <= journeyLast; index++) {
     const difference = Math.abs(
-      journeyScroller.scrollLeft - journeyItemLeft(index),
+      journeyScroller.scrollLeft - journeyItemSnap(index),
     );
     if (difference < distance) {
       distance = difference;
@@ -45,22 +79,25 @@ function nearestJourneyItem() {
 
 function updateJourneyFade(left, remaining) {
   const right = left + journeyScroller.clientWidth;
-  let partial = 0;
-  if (remaining > 1) {
-    journeyItems.forEach(function (item, index) {
-      const start = journeyItemLeft(index);
-      const end = start + item.getBoundingClientRect().width;
-      if (start < right - 1 && end > right + 1) partial = right - start;
-    });
-  }
-  journeyWindow.style.setProperty("--journey-partial-width", partial + "px");
-  journeyWindow.style.setProperty("--journey-fade-right", partial > 0 ? 1 : 0);
+  let partialLeft = 0;
+  let partialRight = 0;
+
+  journeyItems.forEach(function (item, index) {
+    const card = item.querySelector(".journey-card");
+    const start = journeyItemLeft(index) + card.offsetLeft;
+    const end = start + card.offsetWidth;
+    if (start < left - 1 && end > left + 1) partialLeft = end - left;
+    if (remaining > 1 && start < right - 1 && end > right + 1)
+      partialRight = right - start;
+  });
+
+  journeyWindow.style.setProperty("--journey-partial-left", partialLeft + "px");
+  journeyWindow.style.setProperty("--journey-partial-right", partialRight + "px");
 }
 
 function updateJourneyControls() {
   const left = journeyScroller.scrollLeft;
-  const remaining =
-    journeyScroller.scrollWidth - journeyScroller.clientWidth - left;
+  const remaining = journeyMaxScroll() - left;
   const first = nearestJourneyItem();
   journeyCurrent.textContent = String(first + 1).padStart(2, "0");
   journeyPrevious.disabled = left <= 1;
@@ -86,7 +123,7 @@ function scrollJourney(direction) {
   journeyTarget = Math.max(0, Math.min(journeyLast, current + direction));
   journeyMoving = !journeyMotion.matches;
   journeyScroller.scrollTo({
-    left: journeyItemLeft(journeyTarget),
+    left: journeyItemSnap(journeyTarget),
     behavior: journeyMotion.matches ? "auto" : "smooth",
   });
 }
@@ -115,6 +152,12 @@ function setupJourneyNudge() {
 
 if (journeyScroller && journeyItems.length && journeyPrevious && journeyNext) {
   try {
+    if (journeyStartCard) {
+      const snap = document.createElement("span");
+      snap.className = "journey-start-snap";
+      snap.setAttribute("aria-hidden", "true");
+      journeyStartCard.append(snap);
+    }
     journeyTotal.textContent =
       " / " + String(journeyItems.length).padStart(2, "0");
     journeyPrevious.addEventListener("click", function () {
@@ -146,6 +189,12 @@ if (journeyScroller && journeyItems.length && journeyPrevious && journeyNext) {
       sizeJourney();
       updateJourneyControls();
     });
+    window.addEventListener("pageshow", function (event) {
+      if (!event.persisted) return;
+      journeyOpen = false;
+      sizeJourney();
+      finishJourneyScroll();
+    });
     if (document.fonts)
       document.fonts.ready.then(function () {
         sizeJourney();
@@ -156,7 +205,7 @@ if (journeyScroller && journeyItems.length && journeyPrevious && journeyNext) {
       if (journeyNudgeObserver) journeyNudgeObserver.disconnect();
       journeyNext.classList.remove("is-nudging");
       journeyScroller.scrollTo({
-        left: journeyItemLeft(nearestJourneyItem()),
+        left: journeyItemSnap(nearestJourneyItem()),
         behavior: "auto",
       });
       finishJourneyScroll();

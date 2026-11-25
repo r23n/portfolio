@@ -1,18 +1,72 @@
-.not-found {
-  padding-top: var(--home-top);
+.not-found-page body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   min-height: 100svh;
+}
+.not-found-page main {
+  display: grid;
+  flex: 1;
+}
+.not-found {
+  display: grid;
+  align-items: center;
+  padding-block: var(--home-top) var(--space-24);
+}
+.not-found-panel {
+  width: min(100%, calc(var(--container-max) * 0.58));
+  margin-inline: auto;
+  border: var(--size-1px) solid var(--tag);
+  border-radius: var(--size-20px);
+  background: radial-gradient(
+    ellipse at top right,
+    color-mix(in srgb, var(--accent) 15%, var(--editor-bg)),
+    var(--editor-bg) 72%
+  );
+  box-shadow: 0 var(--size-12px) var(--size-32px) var(--glass-nav-shadow);
+}
+.not-found-toolbar {
   display: flex;
   align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-24);
+  border-bottom: var(--size-1px) solid var(--tag);
 }
-.not-found p,
-.not-found a {
-  font-family: var(--font-mono);
+.not-found-dots {
+  display: flex;
+  gap: var(--size-6px);
+}
+.not-found-dots span {
+  width: var(--size-6px);
+  height: var(--size-6px);
+  border-radius: 50%;
+  background: var(--accent);
+}
+.not-found-dots span:nth-child(2) {
+  background: var(--accent-light);
+}
+.not-found-dots span:nth-child(3) {
+  background: var(--available);
+}
+.not-found-content {
+  padding: var(--space-40) var(--space-24);
 }
 .not-found h1 {
-  margin-block: var(--space-24);
-  font-size: var(--text-not-found);
-  line-height: 1.2;
+  font-size: min(var(--text-not-found), calc(var(--size-60px) + var(--size-8px)));
+  line-height: 1.15;
 }
-.not-found a {
-  text-underline-offset: var(--size-5px);
+.not-found-home {
+  margin-top: var(--space-24);
+  padding: var(--size-12px) var(--size-24px);
+  text-decoration: none;
+  transition: background-color var(--time-0-25s);
+}
+
+@media (max-width: 900px) {
+  .not-found-page .navbar-links.glass-nav > .glass-nav-link {
+    justify-content: flex-start;
+  }
+  .not-found-page .navbar:not(.navbar-ready) {
+    position: relative;
+  }
 }

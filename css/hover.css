@@ -26,8 +26,7 @@ a:hover .icon-arrow-down {
   color: var(--on-accent);
 }
 .home-cv,
-.reboot-back,
-.not-found a {
+.reboot-back {
   text-decoration: none;
   background-image: linear-gradient(currentColor, currentColor);
   background-repeat: no-repeat;
@@ -36,7 +35,6 @@ a:hover .icon-arrow-down {
   transition: background-size var(--time-0-25s);
 }
 .home-cv:hover,
-.reboot-back:hover,
-.not-found a:hover {
+.reboot-back:hover {
   background-size: 100% var(--size-1px);
 }

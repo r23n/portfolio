@@ -2,6 +2,7 @@
   color: var(--text);
 }
 .journey-date {
+  color: var(--muted);
   min-height: 3.2em;
 }
 .journey-date,
@@ -122,6 +123,12 @@
   border: var(--size-1px) solid var(--tag);
   border-radius: var(--size-12px);
 }
+.journey-start-snap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  scroll-snap-align: center;
+}
 .journey-card::before {
   content: "";
   position: absolute;
@@ -171,15 +178,10 @@
   vertical-align: middle;
   display: inline-block;
   padding: var(--size-4px) var(--space-8);
-  border: var(--size-1px) solid color-mix(in srgb, var(--accent) 46%, var(--tag));
+  border: var(--size-1px) solid var(--glass-tag-border);
   border-radius: var(--size-8px);
-  background: linear-gradient(
-    color-mix(in srgb, var(--accent) 16%, transparent),
-    var(--glass-nav-glass)
-  );
-  box-shadow:
-    inset 0 var(--size-1px) 0 color-mix(in srgb, var(--text) 18%, transparent),
-    0 0 var(--size-8px) color-mix(in srgb, var(--accent) 20%, transparent);
+  background: var(--glass-tag-background);
+  box-shadow: var(--glass-tag-shadow);
 }
 .journey-description {
   margin-top: var(--space-20);
@@ -190,6 +192,16 @@
   margin-top: auto;
   padding: var(--size-4px) var(--space-8);
   border-radius: var(--size-999px);
+}
+.journey-item:not(.journey-upcoming) .journey-badge {
+  filter: drop-shadow(0 0 var(--size-3px) color-mix(in srgb, var(--accent) 35%, transparent));
+  animation: journey-badge-pulse var(--time-4s) ease-in-out infinite;
+}
+@keyframes journey-badge-pulse {
+  50% {
+    filter: drop-shadow(0 0 var(--size-6px) color-mix(in srgb, var(--accent-hover) 68%, transparent));
+    scale: 1.04;
+  }
 }
 .journey-upcoming .journey-place {
   border-style: dashed;
@@ -286,19 +298,24 @@
   position: relative;
   min-width: 0;
 }
+.journey-window::before,
 .journey-window::after {
   content: "";
   position: absolute;
   top: 0;
   bottom: var(--size-16px);
-  width: min(var(--size-40px), var(--journey-partial-width, 0px));
   z-index: 2;
   pointer-events: none;
 }
+.journey-window::before {
+  left: 0;
+  width: min(var(--size-40px), var(--journey-partial-left, 0px));
+  background: linear-gradient(to right, var(--bg), transparent);
+}
 .journey-window::after {
   right: 0;
+  width: min(var(--size-40px), var(--journey-partial-right, 0px));
   background: linear-gradient(to left, var(--bg), transparent);
-  opacity: var(--journey-fade-right, 0);
 }
 .journey-scroll::-webkit-scrollbar {
   height: var(--size-6px);

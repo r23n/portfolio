@@ -1,3 +1,7 @@
+.navbar {
+  --glass-nav-glass: color-mix(in srgb, var(--editor-bg) 12.5%, transparent);
+}
+
 .glass-nav-filters {
   position: absolute;
   width: 0;
@@ -5,7 +9,7 @@
   overflow: hidden;
 }
 
-.portfolio-page .navbar :is(.navbar-logo, .navbar-download, .navbar-menu, .navbar-talk) {
+:is(.portfolio-page, .not-found-page) .navbar :is(.navbar-logo, .navbar-download, .navbar-menu, .navbar-talk) {
   position: relative;
   height: var(--size-48px);
   border-radius: var(--size-999px);
@@ -13,7 +17,8 @@
 
 .glass-nav::before,
 .portfolio-tabs::before,
-.portfolio-page .navbar :is(.navbar-logo, .navbar-download, .navbar-menu, .navbar-talk)::before,
+.portfolio-page .home-explore::before,
+:is(.portfolio-page, .not-found-page) .navbar :is(.navbar-logo, .navbar-download, .navbar-menu, .navbar-talk)::before,
 .glass-nav-lens::before {
   content: "";
   position: absolute;
@@ -29,7 +34,8 @@
 
 .glass-nav::before,
 .portfolio-tabs::before,
-.portfolio-page .navbar :is(.navbar-logo, .navbar-download, .navbar-menu, .navbar-talk)::before {
+.portfolio-page .home-explore::before,
+:is(.portfolio-page, .not-found-page) .navbar :is(.navbar-logo, .navbar-download, .navbar-menu, .navbar-talk)::before {
   background: linear-gradient(var(--glass-nav-rim), transparent 40%);
 }
 

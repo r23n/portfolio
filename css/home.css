@@ -146,6 +146,10 @@
     display: flex;
     width: var(--size-32px);
     height: var(--size-32px);
+    border: var(--size-1px) solid var(--glass-tag-border);
+    border-radius: var(--size-8px);
+    background: var(--glass-tag-background);
+    box-shadow: var(--glass-tag-shadow);
   }
 }
 
