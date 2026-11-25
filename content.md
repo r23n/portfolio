@@ -29,7 +29,7 @@ Features: 5 projects | Peer-reviewed | Built in Go
 Page link: projects/reboot01.html
 
 # Reboot01 projects
-Note: Source code is hosted on Reboot01's private Git server and is available on request.
+Note: Source code is hosted on Reboot01's private Gitea server and is available on request.
 
 ## go-reloaded
 Track: Go
@@ -226,7 +226,8 @@ Counter labels: turn 1, turn 2, turn 3, turn 4, turn 5, turn 6, turn 7, turn 8
 # Reboot01 progress
 
 Note (permanent project rule):
-- The dates in the progress tracker on projects/reboot01.html are the official Reboot01 schedule. Never change them, add to them or remove them, for any reason.
+- The dates below are the official Reboot01 schedule. Never change them, add to them or remove them, for any reason.
+- The progress tracker shows projects only. Piscine dates are recorded here and excluded from its rows and counts.
 - When I say a project is completed, in audit or in progress, change only its status, its icon, its segment in the progress bar and the track count. Keep the date next to it exactly as it is, even if I finished earlier or later than that date.
 - The journey section on index.html is different: its dates and badges follow my real progress, and I will tell you when to update them.
 - If one of my requests would change a date in the progress tracker, do not do it. Tell me instead.

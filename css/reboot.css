@@ -8,8 +8,17 @@
   font-family: var(--font-mono);
 }
 .reboot-back {
+  padding: var(--space-8) var(--space-12);
+  border: var(--size-1px) solid var(--glass-tag-border);
+  border-radius: var(--size-8px);
+  background: var(--glass-tag-background);
+  box-shadow: var(--glass-tag-shadow);
   font-size: var(--text-small);
+  text-decoration: none;
   text-underline-offset: var(--size-5px);
+}
+.reboot-back:hover {
+  text-decoration: underline;
 }
 .reboot-label {
   margin-top: var(--space-48);
@@ -21,7 +30,6 @@
   overflow-wrap: anywhere;
 }
 .reboot-summary {
-  max-width: 720px;
   margin-top: var(--space-32);
   font-size: var(--text-lead);
   color: var(--text);
@@ -29,8 +37,17 @@
 .reboot-note {
   margin-top: var(--space-40);
   padding: var(--space-24);
-  border: var(--size-1px) solid var(--tag);
+  border: var(--size-1px) solid color-mix(in srgb, var(--accent-light) 58%, transparent);
+  background: color-mix(in srgb, var(--accent-light) 8%, var(--bg));
+  color: color-mix(in srgb, var(--accent-light) 25%, var(--text));
+  box-shadow: 0 0 var(--size-8px) color-mix(in srgb, var(--accent-light) 12%, transparent);
   font-size: var(--text-small);
+  animation: reboot-note-glow var(--time-4s) ease-in-out infinite;
+}
+@keyframes reboot-note-glow {
+  50% {
+    box-shadow: 0 0 var(--size-12px) color-mix(in srgb, var(--accent-light) 30%, transparent);
+  }
 }
 .reboot-list {
   --reboot-divider-space: var(--space-56);
@@ -117,6 +134,9 @@
 }
 
 @media (width > 900px) {
+  .reboot-summary {
+    font-size: min(var(--text-lead), 1.88vw);
+  }
   .reboot-layout .navbar-links {
     display: none;
   }

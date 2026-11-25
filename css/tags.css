@@ -15,19 +15,17 @@
   gap: var(--size-6px);
   margin-top: var(--space-12);
 }
-.projects-tech li {
+.projects-tech li,
+.reboot-tech li {
   display: inline-flex;
   align-items: center;
   gap: var(--size-4px);
   padding: var(--size-4px) var(--size-6px);
   font-size: var(--text-tiny);
 }
-.projects-tech li :is(img, svg) {
+.projects-tech li :is(img, svg),
+.reboot-tech li :is(img, svg) {
   width: var(--size-20px);
   height: var(--size-20px);
   flex-shrink: 0;
-}
-.reboot-tech li {
-  background: var(--tag);
-  padding: var(--size-4px) var(--size-10px);
 }

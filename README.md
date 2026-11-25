@@ -57,4 +57,6 @@ All the site text lives in `content.md`.
 - Email: [ghareebaljurdabi@gmail.com](mailto:ghareebaljurdabi@gmail.com)
 - LinkedIn: [Ghareeb Aljurdabi](https://www.linkedin.com/in/ghareeb-aljurdabi-18585b353/)
 
+The [Rust logo](https://github.com/rust-lang/www.rust-lang.org/blob/main/static/images/rust-logo-blk.svg) is by the [Rust Foundation](https://rustfoundation.org/policy/rust-trademark-policy/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The site inverts its color for the dark background.
+
 The code is free to read and learn from. The text, photo and CV are my own.
