@@ -1,5 +1,4 @@
 .reboot-page {
-  background: var(--bg);
   color: var(--text);
 }
 .reboot-back,
@@ -25,7 +24,7 @@
   max-width: 720px;
   margin-top: var(--space-32);
   font-size: var(--text-lead);
-  color: var(--muted);
+  color: var(--text);
 }
 .reboot-note {
   margin-top: var(--space-40);

@@ -1,0 +1,63 @@
+body {
+  isolation: isolate;
+}
+.site-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background-color: var(--bg);
+  pointer-events: none;
+}
+.background-star {
+  position: absolute;
+  width: var(--background-size);
+  height: var(--background-size);
+  border-radius: var(--size-999px);
+  background: var(--text);
+  opacity: 0.35;
+  box-shadow: 0 0 var(--size-6px) var(--soft);
+  animation: background-twinkle var(--background-duration) ease-in-out var(--background-delay) infinite;
+}
+.background-shooting-star {
+  position: absolute;
+  top: 15%;
+  left: 10%;
+  width: var(--size-60px);
+  height: var(--size-1px);
+  background: linear-gradient(to right, transparent, var(--accent));
+  opacity: 0;
+  transform: rotate(30deg);
+  animation: background-shoot 15s linear 15s infinite;
+}
+.site-background.is-paused *,
+.intro .site-background * {
+  animation-play-state: paused;
+}
+@keyframes background-twinkle {
+  50% {
+    opacity: 0.65;
+  }
+}
+@keyframes background-shoot {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(30deg);
+  }
+  2% {
+    opacity: 0.45;
+  }
+  8%,
+  100% {
+    opacity: 0;
+    transform: translate(30vw, 17.3vw) rotate(30deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-background * {
+    animation: none;
+  }
+  .background-shooting-star {
+    display: none;
+  }
+}

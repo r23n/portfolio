@@ -1,6 +1,15 @@
 .journey-window {
   margin-top: calc(var(--size-40px) - var(--size-16px));
 }
+@media (width > 900px) {
+  .navbar-links:has(> a:nth-of-type(6)) > a {
+    padding-inline: clamp(
+      0px,
+      calc(var(--size-14px) - (1040px - 100vw) / 16 - (var(--safe-left) + var(--safe-right)) / 12),
+      var(--size-14px)
+    );
+  }
+}
 @media (max-width: 900px) {
   .navbar-actions {
     margin-left: auto;
@@ -35,10 +44,6 @@
     display: flex;
     flex-direction: column;
     margin-top: var(--space-8);
-  }
-  .navbar-mobile-actions .navbar-download {
-    background: transparent;
-    backdrop-filter: none;
   }
   .navbar:not(.navbar-ready) {
     height: auto;
@@ -122,21 +127,7 @@
   #about .about-intro {
     grid-template-columns: minmax(0, 1fr);
   }
-  #about .about-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-32);
-  }
-  #about .about-stat,
-  #about .about-stat:first-child {
-    padding-inline: 0;
-  }
-  #about .about-stat + .about-stat {
-    border-left: 0;
-  }
-  .projects-collection {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .journey-header {
+  .portfolio-panel .carousel-header {
     flex-direction: column;
     align-items: stretch;
     gap: var(--size-20px);
@@ -144,7 +135,7 @@
   #journey h2 {
     font-size: var(--text-section);
   }
-  .journey-controls {
+  .carousel-controls {
     --journey-control-size: var(--journey-mobile-control-size);
     width: 100%;
   }
@@ -154,15 +145,15 @@
   .journey-timeline {
     width: 100%;
     grid-auto-columns: 100%;
-    align-items: start;
     padding-right: 0;
   }
   .journey-item {
-    --journey-dot-inset: var(--size-24px);
-    padding-left: var(--journey-dot-inset);
+    --journey-card-inset: calc(var(--size-24px) - var(--size-12px) - var(--size-1px));
+    padding-inline: var(--journey-card-inset);
     scroll-snap-align: center;
+  }
+  .journey-card {
     gap: var(--space-12);
-    padding-right: var(--size-8px);
   }
   .journey-date,
   .journey-heading {
@@ -171,23 +162,13 @@
   .journey-heading {
     margin-block: 0;
   }
-  .journey-description,
-  .journey-badge {
+  .journey-description {
     margin-top: 0;
   }
   .journey-window::after {
     display: none;
   }
-  .journey-education-row {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .journey-years {
-    text-align: left;
-  }
   .volunteering-row {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  #skills .skills-layout {
     grid-template-columns: minmax(0, 1fr);
   }
   .footer-content {
@@ -213,11 +194,18 @@
     margin-bottom: 16.8px;
   }
   #about .about-stats {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 1fr;
   }
-  .skills-line:nth-child(5) .skills-string:nth-of-type(5)::before {
-    content: "\a";
-    white-space: pre;
+  .about-stat-icon {
+    width: var(--size-40px);
+  }
+  .about-number {
+    font-size: var(--size-32px);
+  }
+  .about-stat-label,
+  .about-stat-description {
+    font-size: var(--size-0-875rem);
+    overflow-wrap: anywhere;
   }
 }
 

@@ -60,8 +60,4 @@
   .project-scene .demo-muted.scene-animate {
     opacity: 0;
   }
-  .projects-collection:is(:hover, :focus-visible, .deck-spread) .deck-file {
-    transform: translateY(calc(var(--file) * var(--size-12px)))
-      rotate(calc((var(--file) - 2) * 4deg));
-  }
 }

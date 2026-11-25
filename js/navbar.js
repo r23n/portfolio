@@ -3,6 +3,7 @@ const navbarLinks = document.querySelector(".navbar-links");
 const navbarIndicator = document.createElement("span");
 navbarIndicator.className = "navbar-indicator";
 navbarIndicator.setAttribute("aria-hidden", "true");
+navbarIndicator.hidden = true;
 navbarLinks.prepend(navbarIndicator);
 
 function updateNavbarIndicator() {
@@ -16,7 +17,6 @@ function updateNavbarIndicator() {
   navbarIndicator.style.height = active.offsetHeight + "px";
   navbarIndicator.style.transform =
     "translate(" + active.offsetLeft + "px," + active.offsetTop + "px)";
-  navbarLinks.classList.add("has-indicator");
 }
 
 function closeNavbarMenu() {

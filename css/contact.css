@@ -1,5 +1,7 @@
+.portfolio-page #contact {
+  padding-bottom: 0;
+}
 #contact {
-  background: var(--card);
   color: var(--text);
 }
 #contact h2 {
@@ -50,4 +52,38 @@
 }
 .contact-links a:hover span {
   transform: translateX(var(--size-6px));
+}
+
+.contact-links .with-icon {
+  text-shadow: 0 0 var(--size-3px) color-mix(in srgb, var(--accent) 24%, transparent);
+  animation: contact-text-glow var(--time-4s) ease-in-out var(--contact-glow-delay, var(--time-0s)) infinite;
+}
+.contact-links .with-icon > .icon {
+  filter:
+    drop-shadow(0 0 var(--size-3px) color-mix(in srgb, var(--accent-hover) 44%, transparent))
+    drop-shadow(0 0 var(--size-8px) color-mix(in srgb, var(--accent) 16%, transparent));
+  scale: 1;
+  animation: contact-icon-glow var(--time-4s) ease-in-out var(--contact-glow-delay, var(--time-0s)) infinite;
+}
+.contact-links a:nth-child(2) {
+  --contact-glow-delay: calc(-1 * var(--time-1s));
+}
+.contact-links a:nth-child(3) {
+  --contact-glow-delay: calc(-2 * var(--time-1s));
+}
+.contact-links a:nth-child(4) {
+  --contact-glow-delay: calc(-3 * var(--time-1s));
+}
+@keyframes contact-icon-glow {
+  50% {
+    filter:
+      drop-shadow(0 0 var(--size-3px) color-mix(in srgb, var(--accent-hover) 90%, transparent))
+      drop-shadow(0 0 var(--size-8px) color-mix(in srgb, var(--accent) 65%, transparent));
+    scale: 1.06;
+  }
+}
+@keyframes contact-text-glow {
+  50% {
+    text-shadow: 0 0 var(--size-6px) color-mix(in srgb, var(--accent-hover) 72%, transparent);
+  }
 }

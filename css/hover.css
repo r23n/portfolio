@@ -27,7 +27,6 @@ a:hover .icon-arrow-down {
 }
 .home-cv,
 .reboot-back,
-.footer-content > a,
 .not-found a {
   text-decoration: none;
   background-image: linear-gradient(currentColor, currentColor);
@@ -38,7 +37,6 @@ a:hover .icon-arrow-down {
 }
 .home-cv:hover,
 .reboot-back:hover,
-.footer-content > a:hover,
 .not-found a:hover {
   background-size: 100% var(--size-1px);
 }

@@ -1,5 +1,21 @@
 :root {
+  --glass-nav-glass: color-mix(in srgb, var(--editor-bg) 35%, transparent);
+  --glass-nav-text: rgba(248, 250, 252, 0.6);
+  --glass-nav-active: #ffffff;
+  --glass-nav-rim: rgba(255, 255, 255, 0.45);
+  --glass-nav-reflection: rgba(255, 255, 255, 0.08);
+  --glass-nav-shadow: rgba(0, 0, 0, 0.45);
+  --glass-nav-lens-top: rgba(255, 255, 255, 0.22);
+  --glass-nav-lens-bottom: rgba(255, 255, 255, 0.06);
+  --glass-nav-cyan: rgba(160, 235, 255, 0.5);
+  --glass-nav-violet: rgba(193, 171, 255, 0.5);
+  --glass-nav-magenta: rgba(255, 173, 227, 0.5);
+  --color-badge: var(--available);
+  --glass-nav-label-size: 11px;
+  --glass-nav-color-time: 200ms;
+  --glass-nav-press-time: 120ms;
   --safe-top: env(safe-area-inset-top, 0px);
+  --section-anchor-top: calc(var(--safe-top) + var(--size-96px) - var(--size-16px));
   --safe-left: env(safe-area-inset-left, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
   --font-heading: "JetBrains Mono", "Mono Fallback", monospace;
@@ -7,7 +23,7 @@
   --font-mono: "JetBrains Mono", "Mono Fallback", monospace;
   --light-bg: #e9ebf7;
   --dark-text: #0f1220;
-  --bg: #0f1220;
+  --bg: #0c0f1b;
   --text: #e4e7f5;
   --muted: rgba(228, 231, 245, 0.62);
   --soft: rgba(228, 231, 245, 0.14);

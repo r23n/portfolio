@@ -4,15 +4,15 @@
   width: 100%;
   display: flex;
   align-items: flex-start;
-  gap: var(--size-10px);
-  font-size: var(--text-status);
+  gap: clamp(var(--size-6px), calc(5vw - var(--size-10px)), var(--size-10px));
+  font-size: calc(var(--text-status) + clamp(var(--size-1px), calc(1.5vw - var(--size-4px)), var(--size-2px)));
   line-height: 1.6;
 }
 .status-dot {
   position: relative;
-  width: var(--size-7px);
-  height: var(--size-7px);
-  margin-top: var(--size-7px);
+  width: var(--size-8px);
+  height: var(--size-8px);
+  margin-top: calc(0.8em - var(--size-4px));
   flex-shrink: 0;
   border-radius: 50%;
   background: var(--available);
@@ -25,7 +25,7 @@
   position: relative;
   flex: 1;
   min-width: 0;
-  height: 6.4em;
+  height: calc(var(--text-status) * 6.4);
   overflow: hidden;
   font-family: var(--font-body);
   color: var(--text);

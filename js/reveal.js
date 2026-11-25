@@ -15,15 +15,15 @@ function startIntroReveals() {
       );
 
       const revealTargets = document.querySelectorAll(
-        "section:not(#home) > .container, .reboot-list > .container, .about-stat, .journey-item, .volunteering-row, .reboot-project",
+        "section:not(#home) > .container, .portfolio-panel > .container, .reboot-list > .container, .about-stat, .journey-item, .volunteering-row, .reboot-project, [data-reveal]",
       );
       document
         .querySelectorAll(
-          ".about-stats, .journey-timeline, .volunteering-list, .reboot-list > .container",
+          ".about-stats, .journey-timeline, .volunteering-list, .reboot-list > .container, .education-grid",
         )
         .forEach(function (group) {
           const items = group.querySelectorAll(
-            ".about-stat, .journey-item, .volunteering-row, .reboot-project",
+            ".about-stat, .journey-item, .volunteering-row, .reboot-project, [data-reveal]",
           );
           items.forEach(function (item, index) {
             item.style.setProperty(
@@ -34,7 +34,7 @@ function startIntroReveals() {
         });
 
       revealTargets.forEach(function (target) {
-        if (target.getBoundingClientRect().top < window.innerHeight) return;
+        if (target.getClientRects().length && target.getBoundingClientRect().top < window.innerHeight) return;
         revealObserver.observe(target);
         target.classList.add("reveal");
       });

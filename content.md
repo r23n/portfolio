@@ -9,10 +9,15 @@ Spoken languages: Arabic, English
 Heading: I learn best by building.
 Paragraph: I study Computer Science at the University of Bahrain and train as a software developer at Reboot01. Outside of code, I volunteer at startup and community events in Bahrain.
 Stats:
-3 | Years studying Computer Science
-5 | Programming languages
-3 | Volunteer events
-2 | Spoken languages
+3 | YEARS | Studying Computer Science
+5 | LANGUAGES | Programming languages
+3 | EVENTS | Volunteer events
+2 | LANGUAGES | Spoken languages
+
+## About education
+Heading: // education
+- University of Bahrain | Bachelor of Computer Science | 2023 ? 2028 (expected) | images/logos/uob.png | University of Bahrain logo | UB
+- Reboot01 | Coding bootcamp | 2026 ? 2028 | images/logos/reboot01.png | Reboot01 logo | R1
 
 # Projects
 ## Project 1
@@ -65,20 +70,13 @@ Features: Reads the map from a file | Finds the best paths | Moves all ants in t
 - 11 Sep 2027 – 11 Oct 2027 | Reboot01 | Rust Piscine | An intensive introduction to Rust. | coming soon
 - 12 Oct 2027 – 18 Mar 2028 | Reboot01 | Rust Phase | Systems and networking projects in Rust. | coming soon
 
-# Education
-- Reboot01 | Software Development Program | 2026 – expected Aug 2028
-- University of Bahrain | Computer Science | 2023 – expected Jun 2028
-
 # Volunteering
 - College of IT Society (COITS), University of Bahrain | Volunteer Photographer | Nov 2026 | Photographed the society's event.
 - StartUp Bahrain | Volunteer, Registration and Hospitality | Sep 2026 | Registered attendees and hosted guests.
 - StartUp Bahrain | Volunteer, Registration | May 2026 | Registered and welcomed attendees.
 
 # Skills
-Languages: Java, Python
-Frontend: HTML, CSS, JavaScript
-Backend: Go, SQL, Supabase
-Tools: Git, GitHub, Gitea, VS Code, Docker, Netlify
+HTML, CSS, JavaScript, Go, Python, Java, Docker, MySQL, Git, Supabase, Netlify
 
 # Contact
 Email: ghareebaljurdabi@gmail.com
@@ -105,7 +103,9 @@ LinkedIn: https://www.linkedin.com/in/ghareeb-aljurdabi-18585b353/
 ## Navigation, buttons and links
 - Skip to content
 - ghareeb.
+- Home
 - About
+- Portfolio
 - Projects
 - Journey
 - Volunteering
@@ -137,17 +137,13 @@ LinkedIn: https://www.linkedin.com/in/ghareeb-aljurdabi-18585b353/
 ## Small labels
 - now
 - // about
-- // projects
-- // journey
+- // portfolio
 - // education
-- // volunteering
-- // skills
 - // contact
 - // reboot01
 - // 404
 - in progress
 - coming soon
-- skills.js
 - </> Go
 - Python
 - Java · SQL
@@ -163,7 +159,6 @@ LinkedIn: https://www.linkedin.com/in/ghareeb-aljurdabi-18585b353/
 - Journey timeline
 - Portrait of Ghareeb Aljurdabi
 - Software Developer, Computer Science Student, Volunteer
-- Skills. Languages: Java, Python. Frontend: HTML, CSS, JavaScript. Backend: Go, SQL, Supabase. Tools: Git, GitHub, Gitea, VS Code, Docker, Netlify. Spoken languages: Arabic, English.
 - Previous
 - Next
 

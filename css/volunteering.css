@@ -1,6 +1,5 @@
 #volunteering {
-  background: var(--light-bg);
-  color: var(--dark-text);
+  color: var(--text);
 }
 .volunteering-date,
 .volunteering-role {
@@ -13,6 +12,8 @@
   line-height: 1.2;
 }
 .volunteering-list {
+  display: grid;
+  gap: var(--space-12);
   margin-top: var(--space-56);
 }
 .volunteering-row {
@@ -21,12 +22,11 @@
   align-items: center;
   gap: var(--space-32);
   padding: var(--space-32) var(--space-24);
+  border: var(--size-1px) solid var(--tag);
+  border-radius: var(--size-12px);
   transition:
     background-color var(--time-0-3s),
     color var(--time-0-3s);
-}
-.volunteering-row + .volunteering-row {
-  border-top: var(--size-1px) solid var(--dark-text);
 }
 .volunteering-row:hover {
   background: var(--card);
@@ -41,4 +41,9 @@
 }
 .volunteering-description {
   font-family: var(--font-body);
+}
+
+.volunteering-date,
+.volunteering-role {
+  color: var(--muted);
 }

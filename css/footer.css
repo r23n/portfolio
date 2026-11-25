@@ -1,7 +1,6 @@
 .footer {
   padding-top: var(--space-40);
   padding-bottom: var(--space-32);
-  background: var(--bg);
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: var(--text-tiny);
@@ -16,5 +15,9 @@
 }
 .footer-content > a {
   justify-self: end;
-  text-underline-offset: var(--size-4px);
+  padding: var(--size-8px) var(--size-16px);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  text-decoration: none;
+  transition: background-color var(--time-0-25s);
 }

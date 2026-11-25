@@ -4,6 +4,13 @@ button:focus-visible,
   outline: var(--size-2px) solid var(--accent-light);
   outline-offset: var(--size-4px);
 }
+.portfolio-panel:focus-visible {
+  outline: none;
+}
+.portfolio-panel:focus-visible h2 {
+  text-decoration: underline var(--accent) var(--size-2px);
+  text-underline-offset: var(--size-4px);
+}
 .skip-link {
   position: fixed;
   top: calc(var(--safe-top) + var(--size-8px));

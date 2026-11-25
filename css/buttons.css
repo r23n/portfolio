@@ -4,3 +4,39 @@
   background: var(--accent);
   color: var(--on-accent);
 }
+
+.footer-content > a,
+.portfolio-page :is(.home-explore, .collection-button) {
+  position: relative;
+  border-radius: var(--size-999px);
+}
+
+.navbar-links.glass-nav,
+.footer-content > a,
+.portfolio-tabs,
+.journey-item:not(.journey-upcoming) .journey-badge,
+.portfolio-page :is(.home-explore, .collection-button),
+.portfolio-page .navbar :is(.navbar-logo, .navbar-download, .navbar-menu, .navbar-talk) {
+  border-color: transparent;
+  background: var(--glass-nav-glass);
+  -webkit-backdrop-filter: blur(var(--size-24px)) saturate(180%);
+  backdrop-filter: blur(var(--size-24px)) saturate(180%);
+  box-shadow:
+    0 var(--size-6px) var(--size-16px) var(--glass-nav-shadow),
+    inset 0 var(--size-1px) 0 var(--glass-nav-reflection);
+}
+
+.portfolio-page .navbar .navbar-talk,
+.journey-item:not(.journey-upcoming) .journey-badge,
+.footer-content > a,
+.portfolio-page :is(.home-explore, .collection-button) {
+  background: color-mix(in srgb, var(--accent) 24%, var(--glass-nav-glass));
+  color: var(--text);
+}
+
+.portfolio-page .navbar .navbar-talk:hover,
+.portfolio-page .home-explore:hover,
+.footer-content > a:hover,
+.portfolio-page .projects-collection:is(:hover, :focus-visible) .collection-button {
+  background: color-mix(in srgb, var(--accent) 34%, var(--glass-nav-glass));
+}

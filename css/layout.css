@@ -54,6 +54,9 @@ section,
 .reboot-project {
   scroll-margin-top: calc(var(--safe-top) + var(--size-96px));
 }
+.portfolio-page :is(#portfolio, #contact) {
+  scroll-margin-top: calc(var(--section-anchor-top) - var(--space-96));
+}
 h1 {
   font-size: var(--text-page);
 }

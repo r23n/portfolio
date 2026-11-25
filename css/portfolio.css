@@ -1,0 +1,98 @@
+#portfolio {
+  padding-block: var(--space-96) 0;
+  color: var(--text);
+}
+.portfolio-tabs {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(max-content, 1fr));
+  width: min(100%, calc(var(--container-max) * 0.7));
+  margin-inline: auto;
+  gap: var(--size-4px);
+  padding: var(--space-8);
+  border: var(--size-1px) solid transparent;
+  border-radius: var(--size-999px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.portfolio-tabs[hidden] {
+  display: none;
+}
+.portfolio-tabs::-webkit-scrollbar {
+  display: none;
+}
+.portfolio-tab-lens {
+  transition: transform var(--time-0-3s), width var(--time-0-3s);
+}
+.portfolio-tabs button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-height: calc(max(var(--size-40px), var(--space-56)) + var(--size-8px));
+  padding: var(--size-2px) var(--size-16px);
+  border: 0;
+  border-radius: var(--size-999px);
+  background: transparent;
+  color: var(--glass-nav-text);
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--glass-nav-color-time);
+}
+.portfolio-tab-icon {
+  width: var(--size-20px);
+  height: var(--size-20px);
+  flex-shrink: 0;
+}
+.portfolio-tabs button:hover,
+.portfolio-tabs button[aria-selected="true"] {
+  color: var(--glass-nav-active);
+}
+.portfolio-tabs button:focus-visible {
+  outline-offset: calc(-1 * var(--size-2px));
+}
+@media (max-width: 600px) {
+  .portfolio-tabs {
+    padding-inline: var(--size-4px);
+  }
+  .portfolio-tabs button {
+    flex-direction: column;
+    gap: var(--size-2px);
+    padding-inline: var(--size-10px);
+  }
+  .portfolio-tab-icon {
+    width: var(--size-14px);
+    height: var(--size-14px);
+  }
+}
+.portfolio-panel {
+  padding-block: var(--space-18) var(--space-96);
+}
+.carousel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-8px);
+  margin-top: var(--space-24);
+}
+.carousel-controls {
+  display: flex;
+  visibility: hidden;
+  align-items: center;
+  gap: var(--size-8px);
+  flex-shrink: 0;
+}
+:is(.journey-ready, .projects-ready, .skills-ready) .carousel-controls {
+  visibility: visible;
+}
+.portfolio-panel[hidden] {
+  display: block;
+}
+.portfolio-ready .portfolio-panel[hidden] {
+  display: none;
+}

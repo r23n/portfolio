@@ -1,27 +1,41 @@
 #projects {
-  background: var(--bg);
   color: var(--text);
 }
-.collection-category,
-.collection-button {
-  font-family: var(--font-mono);
-  font-size: var(--text-small);
-}
 #projects h2 {
-  margin-top: var(--space-24);
-  font-size: var(--text-section);
+  font-size: min(var(--text-section), max(var(--text-subheading), 7svh));
   line-height: 1.2;
 }
+.projects-track {
+  --projects-visible: 3;
+  --projects-gap: var(--space-24);
+  --projects-padding: var(--size-6px);
+  --projects-card-width: calc((100% - (var(--projects-visible) - 1) * var(--projects-gap)) / var(--projects-visible));
+  position: relative;
+  display: flex;
+  gap: var(--projects-gap);
+  margin: var(--space-8) calc(-1 * var(--projects-padding)) 0;
+  padding: var(--projects-padding);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--projects-padding);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--text) 40%, transparent) transparent;
+}
+.projects-track.has-tail::after {
+  content: "";
+  flex: 0 0 calc(var(--projects-tail) * (var(--projects-card-width) + var(--projects-gap)) - var(--projects-gap));
+}
 .projects-collection {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--space-32);
-  align-items: center;
-  margin-top: var(--space-40);
-  padding: var(--space-40);
-  border: var(--size-1px) solid var(--tag);
-  border-radius: var(--size-12px);
-  background: var(--editor-bg);
+  min-width: 0;
+  flex: 0 0 var(--projects-card-width);
+  scroll-snap-align: start;
+  padding: var(--space-14);
+  border: var(--size-1px) solid color-mix(in srgb, var(--text) 48%, transparent);
+  border-radius: var(--size-20px);
   color: var(--text);
   text-decoration: none;
   transition: border-color var(--time-0-25s);
@@ -30,53 +44,61 @@
 .projects-collection:focus-visible {
   border-color: var(--accent);
 }
-.collection-copy {
-  min-width: 0;
-}
-.collection-number {
-  font-family: var(--font-heading);
-  font-size: var(--text-number);
-  color: var(--muted);
-}
-.collection-category {
-  margin-top: var(--space-12);
-  color: var(--muted);
-}
-.collection-copy h3 {
-  margin-top: var(--space-20);
-  font-size: var(--text-collection);
-  line-height: 1.2;
-}
-.collection-description {
-  margin-top: var(--space-20);
-  color: var(--muted);
-}
-.collection-button {
-  display: inline-block;
-  margin-top: var(--space-32);
-  padding: var(--space-12) var(--space-18);
-}
 .project-deck {
+  --project-preview-height: clamp(var(--size-96px), 15svh, var(--size-160px));
   position: relative;
-  height: 300px;
+  width: 100%;
   min-width: 0;
+  aspect-ratio: 16 / 9;
+  max-height: var(--project-preview-height);
+  overflow: hidden;
+  border-radius: var(--size-12px);
+  background: radial-gradient(ellipse at top left, var(--card), var(--editor-bg) 74%);
 }
 .deck-file {
   position: absolute;
-  top: var(--size-70px);
-  left: 10%;
-  width: 80%;
-  height: 130px;
-  padding: var(--space-18) var(--space-12);
+  top: 24%;
+  inset-inline: 0;
+  width: min(66%, calc(var(--project-preview-height) * 1.4));
+  margin-inline: auto;
+  height: 40%;
+  padding: var(--space-12);
   border: var(--size-1px) solid var(--tag);
   border-radius: var(--size-8px);
   background: var(--editor-bg);
   font-family: var(--font-mono);
   font-size: var(--text-deck);
   color: var(--muted);
-  transform: translateY(calc(var(--file) * var(--size-12px)))
+  transform: translateY(calc(var(--file) * var(--size-5px)))
     rotate(calc((var(--file) - 2) * 4deg));
   transition: transform 0.5s;
+}
+.collection-copy {
+  min-width: 0;
+  padding: var(--space-12) var(--space-8) var(--space-8);
+}
+.collection-category {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+}
+.collection-copy h3 {
+  margin-top: var(--space-8);
+  font-size: min(var(--text-collection), var(--size-28px));
+  line-height: 1.2;
+}
+.collection-description {
+  margin-top: var(--space-8);
+  color: var(--muted);
+  line-height: 1.5;
+}
+.collection-button {
+  width: fit-content;
+  margin-top: var(--space-12);
+  padding: var(--size-12px) var(--size-24px);
+  transition:
+    background-color var(--time-0-25s),
+    color var(--time-0-25s);
 }
 .deck-dots {
   display: flex;
@@ -95,14 +117,53 @@
 .deck-dots i:nth-child(3) {
   background: var(--available);
 }
-.projects-collection:is(:hover, :focus-visible, .deck-spread) .deck-file {
-  transform: translate(
-      calc((var(--file) - 2) * var(--size-12px)),
-      calc((var(--file) - 2) * 22px)
-    )
-    rotate(calc((var(--file) - 2) * 8deg));
+@media (prefers-reduced-motion: no-preference) {
+  .projects-collection:is(:hover, :focus-visible, .deck-spread) .deck-file {
+    transform: translate(
+        calc((var(--file) - 2) * var(--size-12px)),
+        calc((var(--file) - 2) * 8%)
+      )
+      rotate(calc((var(--file) - 2) * 6deg));
+  }
+  .projects-collection:is(:hover, :focus-visible, .deck-spread)
+    .deck-file:last-child {
+    transform: translate(var(--size-20px), var(--size-12px)) rotate(12deg);
+  }
 }
-.projects-collection:is(:hover, :focus-visible, .deck-spread)
-  .deck-file:last-child {
-  transform: translate(var(--size-24px), var(--size-20px)) rotate(16deg);
+
+@media (width > 900px) {
+  .projects-ready .projects-collection:not(:nth-child(3n + 1)) {
+    scroll-snap-align: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .projects-track {
+    --projects-visible: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .projects-track {
+    --projects-visible: 1;
+    margin-top: var(--size-8px);
+  }
+  .collection-copy {
+    padding-top: var(--size-12px);
+  }
+  .collection-copy h3,
+  .collection-description,
+  .collection-copy .projects-tech,
+  .collection-button {
+    margin-top: var(--size-10px);
+  }
+  .collection-description {
+    line-height: 1.6;
+  }
+}
+
+@media (hover: none) {
+  .projects-track {
+    scrollbar-width: none;
+  }
 }
