@@ -115,3 +115,15 @@
 .reboot-intro {
   padding-top: var(--home-top);
 }
+
+@media (width > 900px) {
+  .reboot-layout .navbar-links {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .reboot-layout .navbar-links.glass-nav > .glass-nav-link {
+    justify-content: flex-start;
+  }
+}

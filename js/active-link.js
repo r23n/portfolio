@@ -24,7 +24,7 @@ function updateActiveLink() {
     if (section.getBoundingClientRect().top <= position) current = section.id;
   });
   if (!activeSections.length && document.querySelector(".reboot-page"))
-    current = "projects";
+    current = "portfolio";
 
   setActiveLink(current);
 }

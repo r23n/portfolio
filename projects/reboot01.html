@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="reboot-layout">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -50,6 +50,7 @@
     <link rel="stylesheet" href="../css/hover.css" />
     <link rel="stylesheet" href="../css/transitions.css" />
     <link rel="stylesheet" href="../css/motion.css" />
+    <link rel="stylesheet" href="../css/glass-nav.css" />
     <link rel="stylesheet" href="../css/responsive.css" />
 
     <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
@@ -69,15 +70,82 @@
             alt=""
           />ghareeb.</a
         >
-        <div class="navbar-links" id="navbar-links"
-          ><a data-section="about" href="../index.html#about">About</a
-          ><a data-section="projects" href="../index.html#projects">Projects</a
-          ><a data-section="journey" href="../index.html#journey">Journey</a
-          ><a data-section="volunteering" href="../index.html#volunteering"
-            >Volunteering</a
-          ><a data-section="skills" href="../index.html#skills">Tech Stack</a
-          ><a data-section="contact" href="../index.html#contact">Contact</a
-          ><div class="navbar-mobile-actions"
+        <div class="navbar-links glass-nav" id="navbar-links">
+          <a class="glass-nav-link" href="../index.html#home">
+            <span class="glass-nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" />
+              </svg>
+            </span>
+            <span>Home</span>
+          </a>
+          <a class="glass-nav-link" href="../index.html#about">
+            <span class="glass-nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2" />
+              </svg>
+            </span>
+            <span>About</span>
+          </a>
+          <a class="glass-nav-link" data-section="portfolio" href="../index.html#portfolio">
+            <span class="glass-nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M3 7h18v13H3zM8 7V4h8v3M3 12a24 24 0 0 0 18 0m-9 0v3" />
+              </svg>
+            </span>
+            <span>Portfolio</span>
+            <svg class="navbar-portfolio-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </a>
+          <ul class="navbar-portfolio-menu" id="navbar-portfolio-menu" hidden>
+            <li>
+              <div class="navbar-projects-row">
+                <a href="../index.html#projects">Projects</a>
+                <button class="navbar-projects-toggle" type="button" aria-label="Projects submenu" aria-expanded="false" aria-controls="navbar-projects-menu">
+                  <svg class="navbar-submenu-icon navbar-projects-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18" />
+              </svg>
+                  <svg class="navbar-portfolio-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+              </div>
+              <ul class="navbar-portfolio-menu" id="navbar-projects-menu" hidden>
+                <li><a href="#top" aria-current="page">
+                    <img class="navbar-submenu-icon navbar-reboot-logo" src="../images/logos/reboot01.png" width="24" height="18" alt="" loading="lazy" />
+                    Reboot01 Projects
+                  </a></li>
+              </ul>
+            </li>
+            <li><a href="../index.html#journey">
+                <svg class="navbar-submenu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <circle cx="6" cy="6" r="2" /><circle cx="18" cy="18" r="2" /><path d="M6 8v5a3 3 0 0 0 3 3h3a3 3 0 0 0 0-6h-1a3 3 0 0 1 0-6h4a3 3 0 0 1 3 3v9" />
+              </svg>
+                Journey
+              </a></li>
+            <li><a href="../index.html#volunteering">
+                <svg class="navbar-submenu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M20.8 4.6a5.3 5.3 0 0 0-7.5 0L12 5.9l-1.3-1.3a5.3 5.3 0 0 0-7.5 7.5L12 21l8.8-8.9a5.3 5.3 0 0 0 0-7.5Z" />
+              </svg>
+                Volunteering
+              </a></li>
+            <li><a href="../index.html#skills">
+                <svg class="navbar-submenu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <rect x="5" y="5" width="14" height="14" rx="2" /><rect x="9" y="9" width="6" height="6" rx="1" /><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3" />
+              </svg>
+                Tech Stack
+              </a></li>
+          </ul>
+          <a class="glass-nav-link" href="../index.html#contact">
+            <span class="glass-nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M3 5h18v14H3zM3 6l9 7 9-7" />
+              </svg>
+            </span>
+            <span>Contact</span>
+          </a>
+<div class="navbar-mobile-actions"
             ><a class="navbar-download with-icon" href="../cv.pdf"
               ><svg
                 class="icon icon-arrow-down"

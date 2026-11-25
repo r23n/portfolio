@@ -128,6 +128,12 @@ glassLinks.forEach(function (link, index) {
   link.addEventListener("click", function (event) {
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
       return;
+    if (link === portfolioGlassLink && mobileGlassNav.matches && glassNav.classList.contains("is-open")) {
+      event.preventDefault();
+      setPortfolioMenu(portfolioGlassMenu.hidden);
+      moveLens(true);
+      return;
+    }
     selectGlassLink(index);
     waitForGlassScroll();
     closeGlassMenu();
@@ -193,22 +199,69 @@ glassMotion.addEventListener("change", function () {
 });
 
 const glassMenu = document.querySelector(".navbar-menu");
+const mobileGlassNav = matchMedia("(max-width: 600px)");
+const portfolioGlassLink = glassNav.querySelector('a[href="#portfolio"]');
+const portfolioGlassMenu = document.getElementById("navbar-portfolio-menu");
+const projectsGlassMenu = document.getElementById("navbar-projects-menu");
+const projectsGlassToggle = document.querySelector(".navbar-projects-toggle");
+
+function setProjectsMenu(open) {
+  projectsGlassMenu.hidden = !open;
+  projectsGlassToggle.setAttribute("aria-expanded", String(open));
+}
+
+function setPortfolioMenu(open) {
+  if (!open) setProjectsMenu(false);
+  portfolioGlassMenu.hidden = !open;
+  portfolioGlassLink.setAttribute("aria-expanded", String(open));
+}
+
+function syncPortfolioMenu() {
+  setPortfolioMenu(false);
+  if (mobileGlassNav.matches) {
+    portfolioGlassLink.setAttribute("aria-controls", portfolioGlassMenu.id);
+  } else {
+    portfolioGlassLink.removeAttribute("aria-expanded");
+    portfolioGlassLink.removeAttribute("aria-controls");
+  }
+}
+
+syncPortfolioMenu();
+mobileGlassNav.addEventListener("change", function () {
+  closeGlassMenu();
+  syncPortfolioMenu();
+});
 
 function closeGlassMenu() {
   glassNav.classList.remove("is-open");
   glassMenu.setAttribute("aria-expanded", "false");
+  if (mobileGlassNav.matches) setPortfolioMenu(false);
 }
 
 glassMenu.addEventListener("click", function () {
-  const open = glassNav.classList.toggle("is-open");
-  glassMenu.setAttribute("aria-expanded", String(open));
-  if (open) moveLens(true);
+  if (glassNav.classList.contains("is-open")) {
+    closeGlassMenu();
+    return;
+  }
+  glassNav.classList.add("is-open");
+  glassMenu.setAttribute("aria-expanded", "true");
+  moveLens(true);
 });
 glassNav.addEventListener("keydown", function (event) {
   if (event.key === "Escape" && glassNav.classList.contains("is-open")) {
     closeGlassMenu();
     glassMenu.focus();
   }
+});
+projectsGlassToggle.addEventListener("click", function () {
+  setProjectsMenu(projectsGlassMenu.hidden);
+  moveLens(true);
+});
+portfolioGlassMenu.addEventListener("click", function (event) {
+  if (!event.target.closest("a") || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  selectGlassLink(glassLinks.indexOf(portfolioGlassLink));
+  waitForGlassScroll();
+  closeGlassMenu();
 });
 document.querySelector(".navbar-talk").addEventListener("click", closeGlassMenu);
 glassNav.querySelector(".navbar-download").addEventListener("click", closeGlassMenu);

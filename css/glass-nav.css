@@ -9,7 +9,7 @@
   overflow: hidden;
 }
 
-:is(.portfolio-page, .not-found-page) .navbar :is(.navbar-logo, .navbar-download, .navbar-menu, .navbar-talk) {
+:is(.portfolio-page, .not-found-page, .reboot-layout) .navbar :is(.navbar-logo, .navbar-download, .navbar-menu, .navbar-talk) {
   position: relative;
   height: var(--size-48px);
   border-radius: var(--size-999px);
@@ -18,7 +18,7 @@
 .glass-nav::before,
 .portfolio-tabs::before,
 .portfolio-page .home-explore::before,
-:is(.portfolio-page, .not-found-page) .navbar :is(.navbar-logo, .navbar-download, .navbar-menu, .navbar-talk)::before,
+:is(.portfolio-page, .not-found-page, .reboot-layout) .navbar :is(.navbar-logo, .navbar-download, .navbar-menu, .navbar-talk)::before,
 .glass-nav-lens::before {
   content: "";
   position: absolute;
@@ -35,7 +35,7 @@
 .glass-nav::before,
 .portfolio-tabs::before,
 .portfolio-page .home-explore::before,
-:is(.portfolio-page, .not-found-page) .navbar :is(.navbar-logo, .navbar-download, .navbar-menu, .navbar-talk)::before {
+:is(.portfolio-page, .not-found-page, .reboot-layout) .navbar :is(.navbar-logo, .navbar-download, .navbar-menu, .navbar-talk)::before {
   background: linear-gradient(var(--glass-nav-rim), transparent 40%);
 }
 
@@ -87,7 +87,7 @@
   transition: color var(--glass-nav-color-time);
 }
 
-.navbar-links.glass-nav > .glass-nav-link[aria-current="page"],
+.navbar-links.glass-nav > .glass-nav-link[aria-current],
 .navbar-links.glass-nav > .glass-nav-link:hover {
   color: var(--glass-nav-active);
 }

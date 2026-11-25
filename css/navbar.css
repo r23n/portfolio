@@ -109,6 +109,105 @@
   color: var(--text);
   font-weight: 600;
 }
+.navbar-portfolio-chevron {
+  display: none;
+  width: var(--size-16px);
+  height: var(--size-16px);
+  margin-inline-start: auto;
+}
+.navbar-links.is-open [aria-expanded] > .navbar-portfolio-chevron {
+  display: block;
+}
+.navbar-links.is-open [aria-expanded="true"] > .navbar-portfolio-chevron {
+  transform: rotate(180deg);
+}
+.navbar-portfolio-menu {
+  list-style: none;
+  margin-inline-start: var(--size-24px);
+  padding-inline-start: var(--size-8px);
+  border-inline-start: var(--size-1px) solid var(--tag);
+}
+.navbar-portfolio-menu a {
+  display: flex;
+  align-items: center;
+  gap: var(--size-8px);
+  min-height: var(--size-36px);
+  padding-inline: var(--size-8px);
+  color: var(--glass-nav-text);
+  font-size: var(--text-body);
+}
+.navbar-portfolio-menu a:hover,
+.navbar-portfolio-menu a:focus-visible {
+  color: var(--glass-nav-active);
+}
+.navbar-portfolio-menu a[aria-current] {
+  position: relative;
+  isolation: isolate;
+  color: var(--glass-nav-active);
+  font-weight: 600;
+}
+.navbar-portfolio-menu a[aria-current]:not(.navbar-projects-row > a)::before,
+.navbar-projects-row:has(> a[aria-current])::before {
+  content: "";
+  position: absolute;
+  inset: var(--size-2px) 0;
+  z-index: -1;
+  border: var(--size-1px) solid var(--glass-tag-border);
+  border-radius: var(--size-8px);
+  background: var(--glass-tag-background);
+  box-shadow: var(--glass-tag-shadow);
+  pointer-events: none;
+}
+.navbar-submenu-icon {
+  flex-shrink: 0;
+  width: var(--size-18px);
+  height: var(--size-18px);
+}
+.navbar-reboot-logo {
+  width: var(--size-24px);
+  object-fit: contain;
+}
+.navbar-projects-row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+}
+.navbar-projects-row > a,
+.navbar-projects-toggle {
+  grid-area: 1 / 1;
+}
+.navbar-projects-row > a {
+  z-index: 1;
+  justify-self: start;
+  margin-inline-start: calc(2 * var(--size-8px) + var(--size-18px));
+  padding-inline: 0;
+}
+.navbar-projects-toggle {
+  position: relative;
+  display: grid;
+  align-items: center;
+  justify-items: end;
+  width: 100%;
+  height: var(--size-36px);
+  padding: 0 var(--size-14px);
+  border: 0;
+  background: transparent;
+  color: var(--glass-nav-text);
+  cursor: pointer;
+}
+.navbar-projects-icon {
+  position: absolute;
+  inset-inline-start: var(--size-8px);
+}
+.navbar-projects-toggle .navbar-portfolio-chevron {
+  margin-inline-start: 0;
+}
+.navbar-projects-row:has(> a[aria-current]) .navbar-projects-toggle,
+.navbar-projects-toggle:hover,
+.navbar-projects-toggle:focus-visible {
+  color: var(--glass-nav-active);
+}
 .navbar-indicator {
   position: absolute;
   top: 0;

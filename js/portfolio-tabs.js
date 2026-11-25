@@ -3,6 +3,7 @@ const portfolioTabs = portfolio.querySelectorAll('[role="tab"]');
 const portfolioPanels = portfolio.querySelectorAll(".portfolio-panel");
 const portfolioTabList = portfolio.querySelector(".portfolio-tabs");
 const portfolioLens = portfolio.querySelector(".portfolio-tab-lens");
+const portfolioMenuLinks = document.querySelectorAll('#navbar-portfolio-menu a[href^="#"]');
 
 function positionPortfolioLens() {
   const tab = portfolioTabList.querySelector('[aria-selected="true"]');
@@ -33,6 +34,10 @@ function showPortfolioPanel(name) {
   });
   portfolioPanels.forEach(function (panel) {
     panel.hidden = panel.id !== name;
+  });
+  portfolioMenuLinks.forEach(function (link) {
+    if (link.hash === "#" + name) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
   });
   positionPortfolioLens();
   window.dispatchEvent(new Event("resize"));
@@ -76,6 +81,9 @@ document.addEventListener("click", function (event) {
   event.preventDefault();
   showPortfolioPanel(name);
   history.pushState(null, "", "#" + name);
+  if (link.closest(".navbar-portfolio-menu")) {
+    portfolioTabList.querySelector('[aria-selected="true"]').focus({ preventScroll: true });
+  }
   portfolio.scrollIntoView();
 });
 
