@@ -4,31 +4,3 @@
 .about-experience > h3 {
   font-weight: 400;
 }
-.experience-card {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-20);
-  padding: var(--space-24);
-  border: var(--size-1px) solid var(--tag);
-  border-radius: var(--size-12px);
-  background: var(--glass-card-background);
-  color: var(--text);
-}
-.experience-logo {
-  width: var(--size-60px);
-  height: var(--size-60px);
-  flex-shrink: 0;
-  border-radius: var(--size-12px);
-  object-fit: contain;
-}
-.experience-card h4 {
-  font-size: var(--text-subheading);
-  overflow-wrap: anywhere;
-}
-.experience-card p {
-  margin-top: var(--space-8);
-}
-.experience-card .experience-date {
-  color: var(--muted);
-  font-size: var(--text-small);
-}
