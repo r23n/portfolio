@@ -47,7 +47,7 @@ I built this portfolio with **HTML, CSS and JavaScript**. It includes a responsi
 
 ### Live site
 
-Coming soon
+[View the live portfolio](https://galjurdai.vercel.app/)
 
 ### Repository structure
 
