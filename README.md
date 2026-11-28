@@ -49,15 +49,6 @@ I built this portfolio with **HTML, CSS and JavaScript**. It includes a responsi
 
 Coming soon
 
-### Run locally
-
-```sh
-git clone https://github.com/r23n/portfolio.git
-cd portfolio
-```
-
-Open the folder in VS Code and launch `index.html` with the **Live Server** extension, or serve the folder with any static server. There is no build step or package installation.
-
 ### Repository structure
 
 ```text
