@@ -63,7 +63,10 @@ portfolio/
 
 ## Author
 
-[![Author: Ghareeb Aljurdabi. Built with HTML, CSS and JavaScript.](images/readme-author.svg)](https://github.com/r23n)
+[![Author: Ghareeb Aljurdabi](https://img.shields.io/badge/Author-Ghareeb%20Aljurdabi-357a2b?style=flat-square)](https://github.com/r23n)
+![HTML](https://img.shields.io/badge/HTML-b63b1f?style=flat-square)
+![CSS](https://img.shields.io/badge/CSS-663399?style=flat-square)
+![JavaScript](https://img.shields.io/badge/JavaScript-f7df1e?style=flat-square)
 
 ## Contact
 
