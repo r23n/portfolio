@@ -69,4 +69,7 @@ portfolio/
 
 The [Rust logo](https://github.com/rust-lang/www.rust-lang.org/blob/main/static/images/rust-logo-blk.svg) is by the [Rust Foundation](https://rustfoundation.org/policy/rust-trademark-policy/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The site inverts its color for the dark background.
 
-The code is free to read and learn from. The text, photo and CV are my own.
+> [!IMPORTANT]
+> **Code:** You are welcome to read the source code and learn from it.
+>
+> **Personal materials:** The portfolio text, my portrait and my CV are my own.
