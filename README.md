@@ -28,7 +28,7 @@ These five projects are from the Go phase at Reboot01.
 | **Net Cat** | A real-time TCP chat server with multiple clients, join and leave notifications, and message history. | Go, TCP, Goroutines |
 | **Lem In** | A program that routes ants through a network of rooms and tunnels in as few turns as possible. | Go, Graph algorithms |
 
-The [Reboot01 project page](projects/reboot01.html) includes animated demos and a program tracker. Project source code is hosted on Reboot01's private Gitea server and is available on request.
+The [Reboot01 project demos](https://galjurdai.vercel.app/projects/reboot01.html) includes animated demos and a program tracker. Project source code is hosted on Reboot01's private Gitea server and is available on request.
 
 ## Experience
 
@@ -74,7 +74,7 @@ portfolio/
 
 ---
 
-The [Rust logo](https://github.com/rust-lang/www.rust-lang.org/blob/main/static/images/rust-logo-blk.svg) is by the [Rust Foundation](https://rustfoundation.org/policy/rust-trademark-policy/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The site inverts its color for the dark background.
+The Rust logo is by the [Rust Foundation](https://rustfoundation.org/policy/rust-trademark-policy/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The site inverts its color for the dark background.
 
 > [!IMPORTANT]
 > **Code:** You are welcome to read the source code and learn from it.
