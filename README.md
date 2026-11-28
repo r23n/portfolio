@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="images/portrait.jpg" alt="Ghareeb Aljurdabi" width="112" />
-</p>
-
 <h1 align="center">Ghareeb Aljurdabi | Portfolio</h1>
 
 <p align="center">
@@ -41,7 +37,9 @@ The [Reboot01 project page](projects/reboot01.html) includes animated demos and 
 | **Hermosa** | Business Development Executive | 2026 – Present |
 | **StartUp Bahrain** | Volunteer, Registration and Hospitality | 2026 – Present |
 
-At Hermosa, I promote our software to business owners, explain how it can help them and encourage them to adopt it. I also volunteered as a photographer for an event organized by the College of IT Society at the University of Bahrain.
+At Hermosa, I promote our software to business owners, explain how it can help them and encourage them to adopt it.
+
+I've volunteered with several organizations in Bahrain, most notably StartUp Bahrain.
 
 ## About this portfolio
 
@@ -50,15 +48,6 @@ I built this portfolio with **HTML, CSS and JavaScript**. It includes a responsi
 ### Live site
 
 Coming soon
-
-### Run locally
-
-```sh
-git clone https://github.com/r23n/portfolio.git
-cd portfolio
-```
-
-Open the folder in VS Code and launch `index.html` with the **Live Server** extension, or serve the folder with any static server. There is no build step or package installation.
 
 ### Repository structure
 
@@ -72,6 +61,13 @@ portfolio/
 +-- fonts/                Self-hosted fonts and licenses
 ```
 
+## Author
+
+[![Author: Ghareeb Aljurdabi](https://img.shields.io/badge/Author-Ghareeb%20Aljurdabi-357a2b?style=flat-square)](https://github.com/r23n)
+![HTML](https://img.shields.io/badge/HTML-b63b1f?style=flat-square)
+![CSS](https://img.shields.io/badge/CSS-663399?style=flat-square)
+![JavaScript](https://img.shields.io/badge/JavaScript-f7df1e?style=flat-square)
+
 ## Contact
 
 [Email](mailto:ghareebaljurdabi@gmail.com) &#183; [LinkedIn](https://www.linkedin.com/in/ghareeb-aljurdabi-18585b353/) &#183; [GitHub](https://github.com/r23n)
@@ -80,4 +76,7 @@ portfolio/
 
 The [Rust logo](https://github.com/rust-lang/www.rust-lang.org/blob/main/static/images/rust-logo-blk.svg) is by the [Rust Foundation](https://rustfoundation.org/policy/rust-trademark-policy/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The site inverts its color for the dark background.
 
-The code is free to read and learn from. The text, photo and CV are my own.
+> [!IMPORTANT]
+> **Code:** You are welcome to read the source code and learn from it.
+>
+> **Personal materials:** The portfolio text, my portrait and my CV are my own.
