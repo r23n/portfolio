@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="images/portrait.jpg" alt="Ghareeb Aljurdabi" width="112" />
-</p>
-
 <h1 align="center">Ghareeb Aljurdabi | Portfolio</h1>
 
 <p align="center">
