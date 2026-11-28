@@ -61,6 +61,10 @@ portfolio/
 +-- fonts/                Self-hosted fonts and licenses
 ```
 
+## Author
+
+[![Author: Ghareeb Aljurdabi. Built with HTML, CSS and JavaScript.](images/readme-author.svg)](https://github.com/r23n)
+
 ## Contact
 
 [Email](mailto:ghareebaljurdabi@gmail.com) &#183; [LinkedIn](https://www.linkedin.com/in/ghareeb-aljurdabi-18585b353/) &#183; [GitHub](https://github.com/r23n)
