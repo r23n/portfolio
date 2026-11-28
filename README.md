@@ -18,17 +18,11 @@ I study Computer Science at the University of Bahrain and train as a software de
 
 ## Selected projects
 
-These five projects are from the Go phase at Reboot01.
-
 | Project | What I built | Tech |
 | --- | --- | --- |
-| **Go Reloaded** | A command-line tool that fixes capitalization and punctuation and converts hexadecimal and binary numbers in text files. | Go, CLI |
-| **ASCII Art Web** | A web app that turns text into ASCII art with selectable banner styles. | Go, HTML, CSS, HTTP |
-| **Groupie Tracker** | A website that uses an external API to show artists, concert dates and locations. | Go, HTML, CSS, REST API |
-| **Net Cat** | A real-time TCP chat server with multiple clients, join and leave notifications, and message history. | Go, TCP, Goroutines |
-| **Lem In** | A program that routes ants through a network of rooms and tunnels in as few turns as possible. | Go, Graph algorithms |
+| **Reboot01 Projects** | At Reboot01, I studied Go and built command-line tools, web apps and a real-time TCP chat server.<br>I am currently learning JavaScript.<br>Next, I plan to study Rust for systems and networking projects. | Go, JavaScript, HTML, CSS, TCP, API |
 
-The [Reboot01 project demos](https://galjurdai.vercel.app/projects/reboot01.html) includes animated demos and a program tracker. Project source code is hosted on Reboot01's private Gitea server and is available on request.
+The [Reboot01 project page](https://galjurdai.vercel.app/projects/reboot01.html) includes animated demos and a program tracker. Project source code is hosted on Reboot01's private Gitea server and is available on request.
 
 ## Experience
 
@@ -74,7 +68,7 @@ portfolio/
 
 ---
 
-The Rust logo is by the [Rust Foundation](https://rustfoundation.org/policy/rust-trademark-policy/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The site inverts its color for the dark background.
+The Rust logo is by the Rust Foundation under CC BY 4.0 (`https://creativecommons.org/licenses/by/4.0/`). The site inverts its color for the dark background.
 
 > [!IMPORTANT]
 > **Code:** You are welcome to read the source code and learn from it.
