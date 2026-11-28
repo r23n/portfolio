@@ -41,7 +41,9 @@ The [Reboot01 project page](projects/reboot01.html) includes animated demos and 
 | **Hermosa** | Business Development Executive | 2026 – Present |
 | **StartUp Bahrain** | Volunteer, Registration and Hospitality | 2026 – Present |
 
-At Hermosa, I promote our software to business owners, explain how it can help them and encourage them to adopt it. I also volunteered as a photographer for an event organized by the College of IT Society at the University of Bahrain.
+At Hermosa, I promote our software to business owners, explain how it can help them and encourage them to adopt it.
+
+I've volunteered with several organizations in Bahrain, most notably StartUp Bahrain.
 
 ## About this portfolio
 
